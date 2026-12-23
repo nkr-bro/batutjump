@@ -4,7 +4,7 @@ Use a trampoline to bounce the ball into the hoop.
 
 ## How to Play
 
-Hold the **left mouse button** and drag the trampoline under the falling ball. **Release the mouse button before the ball hits the trampoline** so it stays in place for the bounce.
+Hold the **left mouse button** and drag the trampoline under the falling ball. RELEASE THE MOUSE BUTTON!  so it stays in place for the bounce.
 
 ## Screenshot
 
