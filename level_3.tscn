@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://r7x8t80ip4tl"]
+
+[ext_resource type="Script" uid="uid://ykqt5ata8y5p" path="res://level_3.gd" id="1_6p2dc"]
+[ext_resource type="Texture2D" uid="uid://103j2eup05b1" path="res://new-pixel4.png" id="1_ayd5w"]
+[ext_resource type="Texture2D" uid="uid://uhconh7fo0ea" path="res://new-pixel1.png" id="2_1fhj5"]
+[ext_resource type="Script" uid="uid://btcmb6385rb8y" path="res://staticbody_2d_2.gd" id="3_j8bo8"]
+[ext_resource type="Texture2D" uid="uid://bafo8f02c0wjs" path="res://new-pixel2.png" id="4_1jdk1"]
+[ext_resource type="Texture2D" uid="uid://b0a1x5byhtwlj" path="res://new-pixel3.png" id="5_1jdk1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_16pka"]
+radius = 27.018513
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6p2dc"]
+friction = 0.0
+bounce = 0.9
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmu3g"]
+size = Vector2(81, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jdk1"]
+size = Vector2(98, 8)
+
+[sub_resource type="Animation" id="Animation_1jdk1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-100, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6p2dc"]
+resource_name = "run"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.52, 1.01, 1.6399999, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-100, 0), Vector2(-50, 0), Vector2(0, 0), Vector2(50, 0), Vector2(100, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fmu3g"]
+_data = {
+&"RESET": SubResource("Animation_1jdk1"),
+&"run": SubResource("Animation_6p2dc")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6p2dc"]
+size = Vector2(1161, 228)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ds5r"]
+size = Vector2(238, 656)
+
+[node name="level3" type="Node2D" unique_id=1886225322]
+script = ExtResource("1_6p2dc")
+
+[node name="NewPixel4" type="Sprite2D" parent="." unique_id=660470129]
+position = Vector2(577, 321.5)
+scale = Vector2(0.6901914, 0.6896918)
+texture = ExtResource("1_ayd5w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2082757053]
+z_index = -100
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1529668675]
+position = Vector2(170, 55)
+linear_velocity = Vector2(250, 0)
+
+[node name="NewPixel1" type="Sprite2D" parent="RigidBody2D" unique_id=1428866994]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_1fhj5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=70426628]
+shape = SubResource("CircleShape2D_16pka")
+
+[node name="staticbody2d2" type="AnimatableBody2D" parent="." unique_id=647700468]
+position = Vector2(260, 486)
+physics_material_override = SubResource("PhysicsMaterial_6p2dc")
+sync_to_physics = false
+script = ExtResource("3_j8bo8")
+
+[node name="NewPixel2" type="Sprite2D" parent="staticbody2d2" unique_id=778380382]
+position = Vector2(0, 2.9999998)
+scale = Vector2(0.05, 0.1)
+texture = ExtResource("4_1jdk1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="staticbody2d2" unique_id=1892225006]
+position = Vector2(-0.5, -6)
+shape = SubResource("RectangleShape2D_fmu3g")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=929241685]
+position = Vector2(-100, 0)
+
+[node name="NewPixel3" type="Sprite2D" parent="Node2D" unique_id=1431436364]
+position = Vector2(763, 399.99997)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_1jdk1")
+
+[node name="Area2D" type="Area2D" parent="Node2D" unique_id=1829143608]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D" unique_id=1499839546]
+position = Vector2(731, 296)
+shape = SubResource("RectangleShape2D_1jdk1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1691286707]
+libraries/ = SubResource("AnimationLibrary_fmu3g")
+autoplay = &"run"
+
+[node name="area1" type="Area2D" parent="." unique_id=1533534446]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area1" unique_id=751549064]
+position = Vector2(581, 673)
+shape = SubResource("RectangleShape2D_6p2dc")
+
+[node name="Panel" type="Panel" parent="." unique_id=1166833108]
+visible = false
+offset_right = 1160.0
+offset_bottom = 575.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=931172144]
+layout_mode = 0
+offset_right = 1145.0
+offset_bottom = 274.0
+theme_override_font_sizes/font_size = 200
+text = "YOU WIN"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Panel" unique_id=410139602]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 269.0
+offset_right = 901.0
+offset_bottom = 388.0
+theme_override_font_sizes/font_size = 50
+text = "THIS IS FINAL LEVEL
+"
+
+[node name="Button2" type="Button" parent="Panel" unique_id=1943801487]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 418.0
+offset_right = 901.0
+offset_bottom = 537.0
+theme_override_font_sizes/font_size = 50
+text = "MAIN MENU"
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1761186632]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=598729198]
+position = Vector2(-119, 318)
+shape = SubResource("RectangleShape2D_7ds5r")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=2107709411]
+position = Vector2(1270, 320)
+shape = SubResource("RectangleShape2D_7ds5r")
+
+[connection signal="area_entered" from="Node2D/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Node2D/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="area1" to="." method="_on_area_1_body_entered"]
+[connection signal="pressed" from="Panel/Button2" to="." method="_on_button_2_pressed"]
